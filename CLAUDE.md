@@ -76,6 +76,10 @@ docs(agents): update routing table
 ```
 Scopes typically map to the domain folder being touched (`frontend`, `backend`, `database`, `agents`, `skills`, `tools`, `ci`).
 
+## Default Behavior: Per-Iteration Commits
+
+While working in a task's worktree, commit each logically-scoped change incrementally using Conventional Commits per `skills/commit-message-style.md`. Push in batches (when a logical phase completes, every ~3 commits, or at session boundaries) — not after every commit. Use `wip(<scope>):` prefix for unverified or incomplete iterations. For failed iterations, add an explicit revert commit (`fix(<scope>): revert ...`) rather than amending or rebasing. When the task is complete, run verification (`mvn test`, `npm run build`), then `gh pr create` per `tools/github-pr.md` and clean up the worktree. Doc-only tasks get a single commit at the end, not per-step.
+
 ## Architecture Notes for Future Sessions
 
 - **Routing table in `AGENTS.md` is authoritative** for which agent owns a given task. If you add a new domain, add both an agent file under `agents/` and a row in the routing table.
